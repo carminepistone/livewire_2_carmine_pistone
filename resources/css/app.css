@@ -1,0 +1,25 @@
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+
+/* body {
+  
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+} */
+
+.userHeight{
+    height: 70vh
+
+}
+
+.detailHeight{
+    height: 70vh
+
+}
+
+.cardImg{
+    height: 18rem;
+    object-fit: cover;
+}
