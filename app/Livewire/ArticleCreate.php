@@ -28,25 +28,29 @@ class ArticleCreate extends Component
           '*.required'=> 'Il campo :attribute è richiesto'  
     ];
 
-    public function articleStore(){
+public function articleStore()
+{
 
-        $this->user_id = Auth::user()->id;
-        if($this->img){
-            $this->validate(['img'=>'image']);
-        }else{
-            $this->validate();
-        }
+    $this->validate([
+        'title' => 'required',
+        'body'  => 'required',
+        'img'   => 'nullable|image|max:2048',
+    ]);
 
-        Article::create([
-            'title'   => $this->title,
-            'body'    => $this->body,
-            'user_id' => Auth::user()->id,
-            'img'     => $this->img ? $this->img->store('img', 'public') : null
-        ]);
-
-
-        return redirect()->route('homepage')->with('successMessage','Articolo creato!');
+    $imgPath = null;
+    if ($this->img) {
+        $imgPath = $this->img->store('img', 'public');
     }
+
+    Article::create([
+        'title'   => $this->title,
+        'body'    => $this->body,
+        'user_id' => Auth::user()->id,
+        'img'     => $imgPath,
+    ]);
+
+    return redirect()->route('homepage')->with('successMessage', 'Articolo creato!');
+}
 
 
      

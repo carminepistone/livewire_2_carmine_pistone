@@ -21,7 +21,9 @@
     <div class="mb-3">
         @if ($article->img)
             <p class="h5">Vecchia immagine</p>
-            <img src="{{ Storage::url($article->img) }}" alt="Immagine di {{ $article->title }}">
+            <img src="{{ !$article->img ? 'https://picsum.photos/200/300' : asset('storage/' . $article->img) }}" 
+                class="card-img-top cardImg" 
+                alt="Immagine dell'articolo {{ $article->title }}">
         @else
         <p class="text center fst-italic fw-bold">L'articolo non ha immagini associate</p>
         @endif

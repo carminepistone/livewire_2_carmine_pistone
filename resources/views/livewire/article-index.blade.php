@@ -3,7 +3,9 @@
         <div class="col-12 col-md-4 mb-4">
 
             <div class="card mx-auto" style="width: 18rem;">
-                <img src="{{ !$article->img ? 'https://picsum.photos/200/300' : Storage::url($article->img) }}" class="card-img-top cardImg" alt="Immagine dell'articolo {{ $article->title }}">
+                <img src="{{ !$article->img ? 'https://picsum.photos/200/300' : asset('storage/' . $article->img) }}" 
+     class="card-img-top cardImg" 
+     alt="Immagine dell'articolo {{ $article->title }}">
                 <div class="card-body">
                     <h5 class="card-title">{{ $article->title }}</h5>
                     <a href="{{ route('article.show', compact('article')) }}" class="btn btn-primary">Leggi di più</a>
